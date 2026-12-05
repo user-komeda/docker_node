@@ -1,6 +1,6 @@
 FROM almalinux:minimal
 
-ENV NODE_VERSION=26.13.1
+ENV NODE_VERSION=26.14.0
 
 WORKDIR /temp_build
 RUN microdnf -y install tar make gcc xz python3 ninja-build  g++  findutils && microdnf clean all && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz" && tar -xf "node-v$NODE_VERSION.tar.xz" && cd "node-v$NODE_VERSION" && ./configure --ninja && make && make install && make clean && rm -rf /temp_build && curl --silent --location https://dl.yarnpkg.com/rpm/yarn.repo | tee /etc/yum.repos.d/yarn.repo && rpm --import https://dl.yarnpkg.com/rpm/pubkey.gpg && microdnf install -y  yarn && microdnf clean all
