@@ -21,6 +21,19 @@
       "depNameTemplate": "node",
       "datasourceTemplate": "node-version",
       "versioningTemplate": "node"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^Dockerfile$/"
+      ],
+      "matchStrings": [
+        "ENV YARN_VERSION=(?<currentValue>[^\\s]+)"
+      ],
+      "depNameTemplate": "yarn",
+      "packageNameTemplate": "@yarnpkg/cli-dist",
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "npm"
     }
   ],
   "ignoreUnstable": true,
