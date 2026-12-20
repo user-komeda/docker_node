@@ -6,7 +6,7 @@ RUN microdnf upgrade -y \
 
 FROM base AS node-builder
 
-ENV NODE_VERSION=26.15.0
+ENV NODE_VERSION=26.15.1
 
 WORKDIR /temp_build
 
